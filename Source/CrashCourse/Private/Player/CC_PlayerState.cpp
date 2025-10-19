@@ -1,0 +1,20 @@
+﻿// Copyright of V.S. Puranam and no one else
+
+
+#include "Player/CC_PlayerState.h"
+#include "AbilitySystemComponent.h"
+
+ACC_PlayerState::ACC_PlayerState()
+{
+	SetNetUpdateFrequency(100.f);
+
+	AbilitySystemComponent = CreateDefaultSubobject<UAbilitySystemComponent>("AbilitySystemComponent");
+	AbilitySystemComponent->SetIsReplicated(true);
+	AbilitySystemComponent->SetReplicationMode(EGameplayEffectReplicationMode::Mixed);
+	
+}
+
+UAbilitySystemComponent* ACC_PlayerState::GetAbilitySystemComponent() const
+{
+	return AbilitySystemComponent;
+}
